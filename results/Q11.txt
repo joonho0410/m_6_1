@@ -1,0 +1,18 @@
+-- [Q11] 가장 많이 대여된 인기 도서 TOP 5 (COUNT + GROUP BY + 랭킹)
+SELECT b.title, COUNT(*) AS rental_count
+FROM rental r
+INNER JOIN book b ON r.book_id = b.book_id
+GROUP BY b.book_id, b.title
+ORDER BY rental_count DESC, b.book_id
+LIMIT 5;
+
+-- 실행 결과
+╭──────────────────────┬──────────────╮
+│        title         │ rental_count │
+╞══════════════════════╪══════════════╡
+│ 데이터베이스 첫걸음  │            5 │
+│ 실전 SQL 데이터 분석 │            4 │
+│ 자바 ORM 표준 JPA    │            2 │
+│ 겨울의 끝에서        │            2 │
+│ 바다로 가는 기차     │            2 │
+╰──────────────────────┴──────────────╯

@@ -1,0 +1,22 @@
+-- [Q12] 반납 완료 기준, 카테고리별 평균 대여 기간(일) (AVG + GROUP BY + HAVING)
+-- [SQLite 전용] julianday() : 날짜를 일 단위 숫자로 바꿔 날짜 차이를 계산
+SELECT c.name AS category_name,
+       COUNT(*) AS returned_count,
+       ROUND(AVG(julianday(r.returned_at) - julianday(r.rented_at)), 1) AS avg_days
+FROM rental r
+INNER JOIN book     b ON r.book_id     = b.book_id
+INNER JOIN category c ON b.category_id = c.category_id
+WHERE r.returned_at IS NOT NULL
+GROUP BY c.category_id, c.name
+HAVING COUNT(*) >= 2
+ORDER BY avg_days DESC;
+
+-- 실행 결과
+╭───────────────┬────────────────┬──────────╮
+│ category_name │ returned_count │ avg_days │
+╞═══════════════╪════════════════╪══════════╡
+│ 소설          │              3 │     14.0 │
+│ 경제/경영     │              2 │     13.0 │
+│ 과학          │              2 │     12.5 │
+│ IT/프로그래밍 │              7 │     12.3 │
+╰───────────────┴────────────────┴──────────╯

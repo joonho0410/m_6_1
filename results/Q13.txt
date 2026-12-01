@@ -1,0 +1,12 @@
+-- [Q13] 대여 기록이 한 번도 없는 회원 찾기 (NOT IN 서브쿼리)
+SELECT member_id, name, joined_at
+FROM member
+WHERE member_id NOT IN (SELECT member_id FROM rental);
+
+-- 실행 결과
+╭───────────┬────────┬────────────╮
+│ member_id │  name  │ joined_at  │
+╞═══════════╪════════╪════════════╡
+│        11 │ 한지호 │ 2026-11-10 │
+│        12 │ 오나은 │ 2026-11-25 │
+╰───────────┴────────┴────────────╯

@@ -1,0 +1,19 @@
+-- [Q14] 회원 1인당 평균 대여 횟수보다 많이 빌린 회원 (HAVING 안의 서브쿼리)
+SELECT m.name, COUNT(*) AS rental_count
+FROM rental r
+INNER JOIN member m ON r.member_id = m.member_id
+GROUP BY m.member_id, m.name
+HAVING COUNT(*) > (
+    SELECT CAST(COUNT(*) AS REAL) / (SELECT COUNT(*) FROM member)
+    FROM rental
+)
+ORDER BY rental_count DESC;
+
+-- 실행 결과
+╭────────┬──────────────╮
+│  name  │ rental_count │
+╞════════╪══════════════╡
+│ 김민준 │            4 │
+│ 이서연 │            4 │
+│ 박도윤 │            3 │
+╰────────┴──────────────╯

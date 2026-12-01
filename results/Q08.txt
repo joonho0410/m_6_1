@@ -1,0 +1,13 @@
+-- [Q08] 한 번도 대여되지 않은 도서 찾기 (LEFT JOIN + IS NULL)
+SELECT b.book_id, b.title, b.author
+FROM book b
+LEFT JOIN rental r ON b.book_id = r.book_id
+WHERE r.rental_id IS NULL;
+
+-- 실행 결과
+╭─────────┬────────────────────┬────────╮
+│ book_id │       title        │ author │
+╞═════════╪════════════════════╪════════╡
+│      14 │ 마음을 읽는 심리학 │ 류건우 │
+│      15 │ 지도로 보는 세계사 │ 전하율 │
+╰─────────┴────────────────────┴────────╯

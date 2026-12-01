@@ -1,0 +1,16 @@
+-- [Q03] 가장 최근에 가입한 회원 5명 (ORDER BY + LIMIT)
+SELECT member_id, name, email, joined_at
+FROM member
+ORDER BY joined_at DESC
+LIMIT 5;
+
+-- 실행 결과
+╭───────────┬────────┬─────────────────────────┬────────────╮
+│ member_id │  name  │          email          │ joined_at  │
+╞═══════════╪════════╪═════════════════════════╪════════════╡
+│        12 │ 오나은 │ naeun.oh@example.com    │ 2026-11-25 │
+│        11 │ 한지호 │ jiho.han@example.com    │ 2026-11-10 │
+│        10 │ 임채원 │ chaewon.lim@example.com │ 2026-10-01 │
+│         9 │ 장주원 │ juwon.jang@example.com  │ 2026-09-14 │
+│         8 │ 윤수아 │ sua.yoon@example.com    │ 2026-08-05 │
+╰───────────┴────────┴─────────────────────────┴────────────╯

@@ -1,0 +1,11 @@
+-- [Q15] rental.member_id 에 인덱스 생성 후 실행 계획 확인
+-- 적용 이유: 회원별 대여 조회·JOIN 이 rental.member_id 로 자주 일어나는데,
+--           인덱스가 없으면 매번 rental 전체를 훑어야(Full Scan) 하기 때문.
+CREATE INDEX idx_rental_member_id ON rental (member_id);
+-- [SQLite 전용] EXPLAIN QUERY PLAN : 쿼리가 인덱스를 타는지 확인
+EXPLAIN QUERY PLAN
+SELECT * FROM rental WHERE member_id = 1;
+
+-- 실행 결과
+QUERY PLAN
+`--SEARCH rental USING INDEX idx_rental_member_id (member_id=?)

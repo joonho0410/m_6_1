@@ -1,0 +1,19 @@
+-- [Q16] 반납 예정일(due_at)이 지났는데 미반납인 대여를 연체(OVERDUE) 상태로 변경 (UPDATE)
+UPDATE rental
+SET status = 'OVERDUE'
+WHERE returned_at IS NULL
+  AND due_at < '2026-12-01';
+-- 변경 결과 확인
+SELECT rental_id, member_id, book_id, due_at, returned_at, status
+FROM rental
+WHERE status = 'OVERDUE';
+
+-- 실행 결과
+╭───────────┬───────────┬─────────┬────────────┬─────────────┬─────────╮
+│ rental_id │ member_id │ book_id │   due_at   │ returned_at │ status  │
+╞═══════════╪═══════════╪═════════╪════════════╪═════════════╪═════════╡
+│        14 │        10 │      11 │ 2026-11-03 │             │ OVERDUE │
+│        16 │         5 │      12 │ 2026-11-15 │             │ OVERDUE │
+│        18 │         6 │       1 │ 2026-11-24 │             │ OVERDUE │
+│        20 │         3 │       2 │ 2026-11-29 │             │ OVERDUE │
+╰───────────┴───────────┴─────────┴────────────┴─────────────┴─────────╯

@@ -1,0 +1,24 @@
+-- [Q10] 카테고리별 보유 도서 종수와 총 재고 권수 (COUNT + SUM + GROUP BY)
+SELECT c.name AS category_name,
+       COUNT(b.book_id)        AS book_count,
+       COALESCE(SUM(b.stock), 0) AS total_stock
+FROM category c
+LEFT JOIN book b ON c.category_id = b.category_id
+GROUP BY c.category_id, c.name
+ORDER BY total_stock DESC, c.category_id;
+
+-- 실행 결과
+╭───────────────┬────────────┬─────────────╮
+│ category_name │ book_count │ total_stock │
+╞═══════════════╪════════════╪═════════════╡
+│ IT/프로그래밍 │          3 │           7 │
+│ 소설          │          2 │           3 │
+│ 경제/경영     │          2 │           3 │
+│ 자기계발      │          1 │           3 │
+│ 과학          │          2 │           2 │
+│ 역사          │          2 │           2 │
+│ 인문          │          2 │           2 │
+│ 에세이        │          1 │           1 │
+│ 여행          │          0 │           0 │
+│ 요리          │          0 │           0 │
+╰───────────────┴────────────┴─────────────╯
